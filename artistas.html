@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <!-- ============================================================
+       sonan2music · CATÁLOGO DE ARTISTAS (plantilla visual · Fase 1)
+       Bloques: 1 Cabecera · 2 Cabecera de página · 3 Filtros visuales
+                4 Grid de artistas (6 tarjetas placeholder) · 5 CTA · 6 Pie
+       El filtro es solo visual (JavaScript del navegador, sin backend).
+       ============================================================ -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catálogo de artistas · sonan2music</title>
+  <meta name="description" content="Catálogo de ejemplo de artistas de música tradicional cubana representados por sonan2music: son, bolero, rumba, trova y guaracha. Demo visual con filtros por género y región.">
+  <meta name="theme-color" content="#070F22">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="sonan2music">
+  <meta property="og:title" content="Catálogo de artistas · sonan2music">
+  <meta property="og:description" content="Son, bolero, rumba, trova y guaracha. Artistas de ejemplo para la demo visual.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,700&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script>try{var t=localStorage.getItem('s2m-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-en="Skip to content">Saltar al contenido</a>
+
+  <!-- ===================== BLOQUE 1 · CABECERA FIJA ===================== -->
+  <header class="site-header">
+    <div class="container header__inner">
+      <a class="logo" href="index.html" aria-label="sonan2music — Inicio" data-en-aria-label="sonan2music — Home">
+        <span class="logo__word"><span class="logo__sonan">sonan</span><span class="logo__two">2</span><span class="logo__music">music</span></span>
+      </a>
+      <nav class="main-nav" id="primary-nav" aria-label="Navegación principal" data-en-aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html" data-en="Home">Inicio</a></li>
+          <li><a href="artistas.html" aria-current="page" data-en="Artists">Artistas</a></li>
+          <li><a href="agenda.html" data-en="Calendar">Agenda</a></li>
+          <li><a href="contratacion.html" data-en="Booking">Contratar</a></li>
+          <li><a href="contacto.html" data-en="Contact">Contacto</a></li>
+          <li class="nav-mobile-cta"><a class="btn btn--primary btn--block" href="contratacion.html" data-en="Book an artist">Contratar artista</a></li>
+        </ul>
+      </nav>
+      <div class="header__tools">
+        <button class="lang-toggle" type="button" data-lang-toggle aria-label="Switch to English" lang="en">EN</button>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Cambiar tema claro u oscuro" data-en-aria-label="Switch light or dark theme" aria-pressed="true">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+        </button>
+        <a class="btn btn--primary btn--sm header-cta" href="contratacion.html" data-en="Book now">Contratar</a>
+        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="Abrir menú" data-en-aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===================== BLOQUE 2 · CABECERA DE PÁGINA ===================== -->
+    <section class="page-head">
+      <div class="container">
+        <nav aria-label="Migas de pan" data-en-aria-label="Breadcrumb">
+          <ol class="breadcrumb">
+            <li><a href="index.html" data-en="Home">Inicio</a></li>
+            <li aria-current="page" data-en="Artists">Artistas</li>
+          </ol>
+        </nav>
+        <p class="eyebrow" data-en="Catalogue · placeholder artists">Catálogo · artistas de ejemplo</p>
+        <h1 data-en="Voices of traditional Cuban music">Voces de la música tradicional cubana</h1>
+        <p class="lead" data-en="Filter by genre and region to find the right artist for your event. All profiles, names and photos are demo placeholders.">Filtra por género y región para encontrar el artista adecuado para tu evento. Todos los perfiles, nombres y fotos son placeholders de la demo.</p>
+      </div>
+    </section>
+
+    <!-- ===================== BLOQUE 3 · FILTROS VISUALES ===================== -->
+    <section class="section section--tight" aria-label="Filtros del catálogo" data-en-aria-label="Catalogue filters" style="padding-top: clamp(1.6rem, 3vw, 2.4rem);">
+      <div class="container">
+        <div class="filters" data-filters>
+          <div class="filter-group" role="group" aria-labelledby="fg-genero">
+            <span class="filter-group__title" id="fg-genero" data-en="Genre">Género</span>
+            <button class="chip" type="button" data-filter-group="genero" data-filter="all" aria-pressed="true" data-en="All">Todos</button>
+            <button class="chip" type="button" data-filter-group="genero" data-filter="son" aria-pressed="false" data-en="Cuban son">Son cubano</button>
+            <button class="chip" type="button" data-filter-group="genero" data-filter="bolero" aria-pressed="false" data-en="Bolero">Bolero</button>
+            <button class="chip" type="button" data-filter-group="genero" data-filter="rumba" aria-pressed="false" data-en="Rumba">Rumba</button>
+            <button class="chip" type="button" data-filter-group="genero" data-filter="trova" aria-pressed="false" data-en="Trova">Trova</button>
+            <button class="chip" type="button" data-filter-group="genero" data-filter="guaracha" aria-pressed="false" data-en="Guaracha">Guaracha</button>
+          </div>
+          <div class="filter-group" role="group" aria-labelledby="fg-region">
+            <span class="filter-group__title" id="fg-region" data-en="Region">Región</span>
+            <button class="chip" type="button" data-filter-group="region" data-filter="all" aria-pressed="true" data-en="All">Todas</button>
+            <button class="chip" type="button" data-filter-group="region" data-filter="habana" aria-pressed="false" data-en="Havana">La Habana</button>
+            <button class="chip" type="button" data-filter-group="region" data-filter="matanzas" aria-pressed="false" data-en="Matanzas">Matanzas</button>
+            <button class="chip" type="button" data-filter-group="region" data-filter="santiago" aria-pressed="false" data-en="Santiago de Cuba">Santiago de Cuba</button>
+            <button class="chip" type="button" data-filter-group="region" data-filter="pinar" aria-pressed="false" data-en="Pinar del Río">Pinar del Río</button>
+          </div>
+          <div class="filters__foot">
+            <p class="filters__count" data-filter-count role="status" aria-live="polite">Mostrando 6 de 6 artistas de ejemplo</p>
+            <p class="muted" style="font-size:.78rem; margin:0;" data-en="Demo filter: works in the browser only, with no database.">Filtro de demostración: funciona solo en el navegador, sin base de datos.</p>
+          </div>
+        </div>
+
+        <p class="empty-state" data-filter-empty hidden data-en="No example artists match that combination.">No hay artistas de ejemplo con esa combinación.</p>
+
+        <!-- ===================== BLOQUE 4 · GRID DE ARTISTAS ===================== -->
+        <div class="artists-grid" aria-live="polite">
+
+          <!-- Tarjeta repetible desde el CMS -->
+          <article class="artist-card" data-artist-card data-genero="son" data-region="habana">
+            <div class="artist-card__media">
+              <img src="assets/img/artista-1.jpg" alt="Micrófono de escenario iluminado (foto de referencia)" data-en-alt="Lit stage microphone (reference photo)" loading="lazy">
+              <span class="media__tag" data-en="Reference image">Imagen de referencia</span>
+            </div>
+            <div class="artist-card__body">
+              <h2 class="artist-card__name"><a href="artista.html">Artista 1 — Son de Cuba</a></h2>
+              <ul class="artist-card__meta">
+                <li data-en="Cuban son">Son cubano</li>
+                <li data-en="Havana">La Habana</li>
+              </ul>
+              <p class="artist-card__desc" data-en="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Placeholder description.">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Descripción de ejemplo.</p>
+              <div class="artist-card__footer">
+                <a class="artist-card__link" href="artista.html" data-en="View profile →">Ver perfil →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="artist-card" data-artist-card data-genero="bolero" data-region="habana">
+            <div class="artist-card__media">
+              <img src="assets/img/artista-2.jpg" alt="Músico tocando la guitarra en escena (foto de referencia)" data-en-alt="Musician playing guitar on stage (reference photo)" loading="lazy">
+              <span class="media__tag" data-en="Reference image">Imagen de referencia</span>
+            </div>
+            <div class="artist-card__body">
+              <h2 class="artist-card__name"><a href="artista.html">Artista 2 — Bolero de la Habana</a></h2>
+              <ul class="artist-card__meta">
+                <li data-en="Bolero">Bolero</li>
+                <li data-en="Havana">La Habana</li>
+              </ul>
+              <p class="artist-card__desc" data-en="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Placeholder description.">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Descripción de ejemplo.</p>
+              <div class="artist-card__footer">
+                <a class="artist-card__link" href="artista.html" data-en="View profile →">Ver perfil →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="artist-card" data-artist-card data-genero="rumba" data-region="matanzas">
+            <div class="artist-card__media">
+              <img src="assets/img/artista-3.jpg" alt="Cantante con micrófono bajo luces de escenario (foto de referencia)" data-en-alt="Singer with microphone under stage lights (reference photo)" loading="lazy">
+              <span class="media__tag" data-en="Reference image">Imagen de referencia</span>
+            </div>
+            <div class="artist-card__body">
+              <h2 class="artist-card__name"><a href="artista.html">Artista 3 — Rumba del Puerto</a></h2>
+              <ul class="artist-card__meta">
+                <li data-en="Rumba">Rumba</li>
+                <li data-en="Matanzas">Matanzas</li>
+              </ul>
+              <p class="artist-card__desc" data-en="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Placeholder description.">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Descripción de ejemplo.</p>
+              <div class="artist-card__footer">
+                <a class="artist-card__link" href="artista.html" data-en="View profile →">Ver perfil →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="artist-card" data-artist-card data-genero="son" data-region="santiago">
+            <div class="artist-card__media">
+              <img src="assets/img/artista-4.jpg" alt="Batería y micrófono en un estudio (foto de referencia)" data-en-alt="Drum kit and microphone in a studio (reference photo)" loading="lazy">
+              <span class="media__tag" data-en="Reference image">Imagen de referencia</span>
+            </div>
+            <div class="artist-card__body">
+              <h2 class="artist-card__name"><a href="artista.html">Artista 4 — Son de Oriente</a></h2>
+              <ul class="artist-card__meta">
+                <li data-en="Cuban son">Son cubano</li>
+                <li data-en="Santiago de Cuba">Santiago de Cuba</li>
+              </ul>
+              <p class="artist-card__desc" data-en="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Placeholder description.">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Descripción de ejemplo.</p>
+              <div class="artist-card__footer">
+                <a class="artist-card__link" href="artista.html" data-en="View profile →">Ver perfil →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="artist-card" data-artist-card data-genero="trova" data-region="habana">
+            <div class="artist-card__media">
+              <img src="assets/img/artista-5.jpg" alt="Músico en un escenario con iluminación cálida (foto de referencia)" data-en-alt="Musician on a stage with warm lighting (reference photo)" loading="lazy">
+              <span class="media__tag" data-en="Reference image">Imagen de referencia</span>
+            </div>
+            <div class="artist-card__body">
+              <h2 class="artist-card__name"><a href="artista.html">Artista 5 — Trova de la Ciudad</a></h2>
+              <ul class="artist-card__meta">
+                <li data-en="Trova">Trova</li>
+                <li data-en="Havana">La Habana</li>
+              </ul>
+              <p class="artist-card__desc" data-en="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Placeholder description.">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Descripción de ejemplo.</p>
+              <div class="artist-card__footer">
+                <a class="artist-card__link" href="artista.html" data-en="View profile →">Ver perfil →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="artist-card" data-artist-card data-genero="guaracha" data-region="pinar">
+            <div class="artist-card__media">
+              <img src="assets/img/artista-6.jpg" alt="Guitarrista tocando en directo (foto de referencia)" data-en-alt="Guitarist playing live (reference photo)" loading="lazy">
+              <span class="media__tag" data-en="Reference image">Imagen de referencia</span>
+            </div>
+            <div class="artist-card__body">
+              <h2 class="artist-card__name"><a href="artista.html">Artista 6 — Guaracha Vieja</a></h2>
+              <ul class="artist-card__meta">
+                <li data-en="Guaracha">Guaracha</li>
+                <li data-en="Pinar del Río">Pinar del Río</li>
+              </ul>
+              <p class="artist-card__desc" data-en="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Placeholder description.">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Descripción de ejemplo.</p>
+              <div class="artist-card__footer">
+                <a class="artist-card__link" href="artista.html" data-en="View profile →">Ver perfil →</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== BLOQUE 5 · CTA ===================== -->
+    <section class="section" aria-labelledby="cta-artistas">
+      <div class="container">
+        <div class="cta-band">
+          <img src="assets/img/evento-1.jpg" alt="" loading="lazy" aria-hidden="true">
+          <p class="eyebrow" data-en="Not sure which artist fits?">¿No sabes qué artista encaja?</p>
+          <h2 id="cta-artistas" data-en="We help you choose">Te ayudamos a elegir</h2>
+          <p data-en="Tell us the type of event, the date and the audience. We suggest the format that works best. (Demo: no real sending.)">Cuéntanos el tipo de evento, la fecha y el público. Te sugerimos el formato que mejor funciona. (Demo: sin envío real.)</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="contratacion.html" data-en="Go to booking">Ir a contratación</a>
+            <a class="btn btn--on-dark-outline" href="contacto.html" data-en="Write to us">Escríbenos</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== BLOQUE 6 · PIE DE PÁGINA ===================== -->
+  <footer class="site-footer">
+    <div class="container footer__grid">
+      <div>
+        <a class="logo" href="index.html" aria-label="sonan2music — Inicio" data-en-aria-label="sonan2music — Home">
+          <span class="logo__word"><span class="logo__sonan">sonan</span><span class="logo__two">2</span><span class="logo__music">music</span></span>
+        </a>
+        <p data-en="Agency for traditional Cuban music in Havana. We represent singers and groups for events, festivals and productions. Demo with placeholder content.">Agencia de música tradicional cubana en La Habana. Representamos cantantes y agrupaciones para eventos, festivales y producciones. Demo con contenido de ejemplo.</p>
+      </div>
+      <div>
+        <h4 data-en="Explore">Explora</h4>
+        <ul>
+          <li><a href="index.html" data-en="Home">Inicio</a></li>
+          <li><a href="artistas.html" data-en="Artists">Artistas</a></li>
+          <li><a href="agenda.html" data-en="Calendar">Agenda</a></li>
+          <li><a href="contratacion.html" data-en="Booking">Contratar</a></li>
+          <li><a href="contacto.html" data-en="Contact">Contacto</a></li>
+          <li><a href="guia-de-estilo.html" data-en="Style guide">Guía de estilo</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-en="Contact">Contacto</h4>
+        <ul>
+          <li><a href="mailto:contacto@sonan2music.cu">contacto@sonan2music.cu</a></li>
+          <li><a href="tel:+5350000000">+53 5 000 0000</a></li>
+          <li><span data-en="La Habana, Cuba (example)">La Habana, Cuba (ejemplo)</span></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-en="Follow us">Síguenos</h4>
+        <div class="social-row">
+          <a class="social-btn" href="#" aria-label="Instagram (enlace de ejemplo)" data-en-aria-label="Instagram (example link)" title="Enlace de ejemplo" data-en-title="Example link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>Instagram
+          </a>
+          <a class="social-btn" href="#" aria-label="Facebook (enlace de ejemplo)" data-en-aria-label="Facebook (example link)" title="Enlace de ejemplo" data-en-title="Example link">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.2 0-1-.1-1.9-.1-1.9 0-3.3 1.2-3.3 3.4V11H9v3h2.2v7h2.3z"/></svg>Facebook
+          </a>
+          <a class="social-btn" href="#" aria-label="YouTube (enlace de ejemplo)" data-en-aria-label="YouTube (example link)" title="Enlace de ejemplo" data-en-title="Example link">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8A26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg>YouTube
+          </a>
+          <a class="social-btn" href="#" aria-label="TikTok (enlace de ejemplo)" data-en-aria-label="TikTok (example link)" title="Enlace de ejemplo" data-en-title="Example link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M14 4v10.5a3.5 3.5 0 1 1-3-3.46M14 4c.4 2.6 2 4.2 4.5 4.4"/></svg>TikTok
+          </a>
+        </div>
+        <p style="margin-top:.9rem; font-size:.76rem;" data-en="Example links (no destination in this demo).">Enlaces de ejemplo (sin destino en esta demo).</p>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <span>© <span data-year>2026</span> sonan2music · <span data-en="Visual prototype (Phase 1)">Prototipo visual (Fase 1)</span></span>
+      <span data-en="Placeholder content: artists, dates, testimonials and photos are examples.">Contenido placeholder: artistas, fechas, testimonios y fotos son de ejemplo.</span>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/5350000000?text=Hola%20sonan2music%2C%20quiero%20contratar%20un%20artista" target="_blank" rel="noopener"
+     aria-label="Escríbenos por WhatsApp (número de ejemplo)" data-en-aria-label="Message us on WhatsApp (example number)"
+     title="WhatsApp de ejemplo · número placeholder" data-en-title="Example WhatsApp · placeholder number">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 1.67c2.2 0 4.26.86 5.82 2.42a8.2 8.2 0 0 1 2.41 5.82c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.19-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24zm-3.1 4.2c-.2 0-.42.07-.6.26-.2.2-.77.75-.77 1.83s.79 2.12.9 2.27c.11.15 1.55 2.48 3.84 3.38.54.23.96.36 1.29.46.54.17 1.03.15 1.42.09.43-.06 1.34-.55 1.53-1.08.19-.53.19-.98.13-1.08-.06-.1-.22-.15-.46-.27-.24-.12-1.34-.66-1.55-.74-.21-.08-.36-.12-.51.12-.15.24-.58.74-.71.89-.13.15-.26.17-.48.06-.22-.12-.93-.34-1.77-1.09-.65-.58-1.09-1.3-1.22-1.52-.13-.24-.01-.37.1-.49.1-.1.22-.27.34-.4.11-.13.15-.22.22-.37.08-.15.04-.27-.02-.39-.06-.12-.5-1.22-.69-1.67-.18-.44-.36-.4-.5-.4h-.45z"/></svg>
+    <span data-en="WhatsApp">WhatsApp</span>
+  </a>
+</body>
+</html>

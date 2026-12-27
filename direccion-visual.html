@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Propuesta de dirección visual de sonan2music: logotipo, paleta, tipografía y wireframe de Inicio.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Dirección visual · sonan2music (propuesta)</title>
+  <!-- Tipografías: Google Fonts por HTTPS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================================
+       DIRECCIÓN VISUAL · sonan2music · FASE 1 (SOLO PROPUESTA)
+       Tokens de diseño. Los mismos nombres se usarán en la plantilla.
+       ============================================================ */
+    :root {
+      /* Paleta "Noche habanera" */
+      --azul-900: #070F22;
+      --azul-800: #0C1A36;
+      --azul-700: #12264B;
+      --azul-600: #1C3563;
+      --azul-500: #2A4A82;
+      --coral-700: #B8401F;
+      --coral-600: #D24E2E;
+      --coral-500: #E8663F;
+      --coral-400: #F2865F;
+      --oro-700: #8A5E1E;
+      --oro-600: #B8862F;
+      --oro-500: #D4A24C;
+      --oro-300: #EBC77F;
+      --crema-100: #FAF4E8;
+      --crema-200: #F1E5D0;
+      --crema-300: #E2D2B8;
+      --tinta-900: #17233A;
+      --tinta-700: #3A4760;
+
+      /* Tipografía */
+      --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --font-body: "Work Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+      /* Radios y sombras */
+      --radius-s: 6px;
+      --radius-m: 12px;
+      --radius-l: 20px;
+      --shadow-soft: 0 10px 30px rgba(3, 8, 20, .35);
+
+      /* Tema oscuro (por defecto) */
+      --bg: var(--azul-900);
+      --bg-elev: var(--azul-800);
+      --bg-card: var(--azul-700);
+      --line: rgba(250, 244, 232, .14);
+      --text: var(--crema-100);
+      --text-muted: #C9BFAD;
+      --accent: var(--coral-500);
+      --accent-text: var(--coral-400);
+      --gold: var(--oro-500);
+      --wire: rgba(250, 244, 232, .28);
+    }
+
+    /* Tema claro */
+    [data-theme="light"] {
+      --bg: var(--crema-100);
+      --bg-elev: #FFFBF3;
+      --bg-card: #FFFFFF;
+      --line: rgba(23, 35, 58, .14);
+      --text: var(--tinta-900);
+      --text-muted: var(--tinta-700);
+      --accent: var(--coral-600);
+      --accent-text: var(--coral-700);
+      --gold: var(--oro-700);
+      --wire: rgba(23, 35, 58, .30);
+      --shadow-soft: 0 10px 30px rgba(23, 35, 58, .10);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 1rem;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      transition: background .25s ease, color .25s ease;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: var(--accent-text); }
+
+    h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; line-height: 1.08; margin: 0; letter-spacing: -.01em; }
+    h1 { font-size: clamp(2.6rem, 7vw, 5rem); }
+    h2 { font-size: clamp(2rem, 4.5vw, 3.2rem); }
+    h3 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
+    p { margin: 0 0 1rem; max-width: 68ch; }
+    .muted { color: var(--text-muted); }
+
+    .eyebrow {
+      font-family: var(--font-body);
+      font-size: .74rem;
+      font-weight: 600;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin: 0 0 .9rem;
+    }
+
+    .wrap { width: min(1160px, 92vw); margin-inline: auto; }
+
+    /* ---------- Barra superior de la propuesta ---------- */
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar__inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .8rem 0; }
+    .topbar__label { font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: var(--text-muted); }
+    .topbar__label strong { color: var(--text); font-weight: 600; }
+    .btn-theme {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: transparent; color: var(--text);
+      border: 1px solid var(--line); border-radius: 999px;
+      padding: .45rem .9rem; font: 500 .8rem/1 var(--font-body); cursor: pointer;
+    }
+    .btn-theme:hover { border-color: var(--accent); }
+    .btn-theme:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+    /* ---------- Secciones ---------- */
+    .section { padding: clamp(3.5rem, 8vw, 6.5rem) 0; border-bottom: 1px solid var(--line); }
+    .section__head { display: grid; grid-template-columns: auto 1fr; gap: .4rem 1.2rem; align-items: baseline; margin-bottom: 2.4rem; }
+    .section__num { font-family: var(--font-display); font-size: clamp(2.2rem, 4vw, 3.4rem); color: var(--accent); font-style: italic; line-height: 1; }
+    .section__title { margin: 0; }
+    .section__desc { grid-column: 1 / -1; max-width: 70ch; color: var(--text-muted); margin: .4rem 0 0; }
+
+    /* ---------- 01 LOGO ---------- */
+    .logo-stage {
+      display: grid; place-items: center; gap: 1.2rem;
+      padding: clamp(2.5rem, 6vw, 4.5rem) 1.5rem;
+      border-radius: var(--radius-l);
+      background:
+        radial-gradient(120% 90% at 50% 0%, rgba(42, 74, 130, .55), transparent 60%),
+        var(--azul-800);
+      border: 1px solid var(--line);
+      text-align: center;
+      color: var(--crema-100);
+    }
+    /* Logotipo: "sonan" + "2" coral + "MUSIC" con tracking + tagline */
+    .logo { display: inline-flex; flex-direction: column; align-items: center; gap: .35rem; line-height: 1; }
+    .logo__word { display: inline-flex; align-items: baseline; gap: .04em; white-space: nowrap; }
+    .logo__sonan { font-family: var(--font-display); font-weight: 600; font-size: clamp(2.8rem, 9vw, 5.6rem); letter-spacing: -.02em; }
+    .logo__two {
+      font-family: var(--font-display); font-weight: 700; font-style: italic;
+      font-size: clamp(3.0rem, 9.6vw, 6.1rem); color: var(--coral-500);
+      margin-left: -.02em; position: relative; top: -.05em;
+    }
+    .logo__music {
+      font-family: var(--font-body); font-weight: 600;
+      font-size: clamp(.62rem, 1.6vw, .95rem);
+      letter-spacing: .32em; text-transform: uppercase; color: var(--oro-500);
+      margin-left: .5em; align-self: flex-end; padding-bottom: .55em;
+    }
+    .logo__rule { width: min(300px, 60%); height: 1px; background: linear-gradient(90deg, transparent, var(--oro-500), transparent); margin-top: .15rem; }
+    .logo__tag { font-family: var(--font-body); font-size: .68rem; letter-spacing: .28em; text-transform: uppercase; color: rgba(250, 244, 232, .72); }
+
+    .logo-variants { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+    .logo-card {
+      display: grid; place-items: center; gap: .5rem; padding: 1.6rem 1rem;
+      border-radius: var(--radius-m); border: 1px solid var(--line);
+      min-height: 130px;
+    }
+    .logo-card--dark { background: var(--azul-800); color: var(--crema-100); }
+    .logo-card--light { background: var(--crema-100); color: var(--tinta-900); }
+    .logo-card--coral { background: var(--coral-600); color: var(--crema-100); }
+    .logo-card--ink { background: var(--azul-900); color: var(--crema-100); }
+    .logo-card small { font-family: var(--font-body); letter-spacing: .1em; text-transform: uppercase; font-size: .66rem; opacity: .7; }
+    .logo-mini .logo__sonan { font-size: 2rem; }
+    .logo-mini .logo__two { font-size: 2.15rem; }
+    .logo-mini .logo__music { font-size: .5rem; letter-spacing: .3em; }
+    .logo-card--light .logo__two { color: var(--coral-700); }
+    .logo-card--light .logo__music { color: var(--oro-700); }
+    .logo-card--coral .logo__two { color: var(--crema-100); }
+    .logo-card--coral .logo__music { color: var(--crema-100); }
+    .logo-card--mono .logo__two,
+    .logo-card--mono .logo__music { color: currentColor; }
+
+    .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin-top: 1.4rem; }
+    .note { background: var(--bg-elev); border: 1px solid var(--line); border-radius: var(--radius-m); padding: 1rem 1.1rem; font-size: .9rem; }
+    .note strong { display: block; font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; margin-bottom: .2rem; }
+    .note p { margin: 0; color: var(--text-muted); font-size: .88rem; }
+
+    /* ---------- 02 PALETA ---------- */
+    .palette { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: .9rem; }
+    .swatch { border-radius: var(--radius-m); overflow: hidden; border: 1px solid var(--line); background: var(--bg-elev); }
+    .swatch__color { height: 92px; }
+    .swatch__meta { padding: .7rem .85rem .8rem; font-size: .78rem; line-height: 1.45; }
+    .swatch__name { font-weight: 600; display: block; font-size: .85rem; }
+    .swatch__hex { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--text-muted); letter-spacing: .03em; }
+    .swatch__role { color: var(--text-muted); display: block; margin-top: .2rem; }
+
+    .palette-groups { display: grid; gap: 1.6rem; }
+    .palette-group__title { font-family: var(--font-body); font-size: .76rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 .6rem; }
+
+    .contrast { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .8rem; margin-top: 1.8rem; }
+    .contrast__item { border-radius: var(--radius-m); padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: .25rem; border: 1px solid var(--line); font-size: .86rem; }
+    .contrast__item b { font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; }
+    .contrast__item span { opacity: .85; font-size: .78rem; }
+
+    /* ---------- 03 TIPOGRAFÍA ---------- */
+    .type-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.2rem; }
+    .type-card { background: var(--bg-elev); border: 1px solid var(--line); border-radius: var(--radius-m); padding: 1.5rem 1.5rem 1.3rem; }
+    .type-card__label { font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: .8rem; }
+    .type-card__huge { font-family: var(--font-display); font-size: clamp(3rem, 6vw, 4.6rem); line-height: 1; font-weight: 600; }
+    .type-card__alphabet { margin-top: .8rem; color: var(--text-muted); font-size: .92rem; letter-spacing: .04em; }
+    .type-specimens { display: grid; gap: 1rem; margin-top: 1.2rem; }
+    .specimen { display: grid; grid-template-columns: 120px 1fr; gap: 1rem; align-items: baseline; padding: .9rem 0; border-top: 1px solid var(--line); }
+    .specimen:first-child { border-top: 0; }
+    .specimen__tag { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); font-family: ui-monospace, Menlo, monospace; }
+    .specimen__sample { min-width: 0; }
+    .s-h1 { font-family: var(--font-display); font-weight: 600; font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.02; }
+    .s-h2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.7rem, 3.4vw, 2.4rem); line-height: 1.08; }
+    .s-h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.5rem; }
+    .s-body { max-width: 60ch; color: var(--text-muted); }
+    .s-eyebrow { font-size: .74rem; letter-spacing: .22em; text-transform: uppercase; font-weight: 600; color: var(--gold); }
+
+    /* ---------- 04 COMPONENTES ---------- */
+    .comp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem; }
+    .comp-card { background: var(--bg-elev); border: 1px solid var(--line); border-radius: var(--radius-m); padding: 1.4rem; }
+    .comp-card__title { font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--text-muted); font-weight: 600; margin-bottom: 1rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+      font: 600 .82rem/1 var(--font-body); letter-spacing: .08em; text-transform: uppercase;
+      padding: .9rem 1.3rem; border-radius: 999px; border: 1px solid transparent;
+      text-decoration: none; cursor: pointer; transition: transform .15s ease, background .2s ease, border-color .2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .btn--primary { background: var(--coral-500); color: #1B0D08; }
+    .btn--primary:hover { background: var(--coral-400); }
+    .btn--ghost { background: transparent; color: var(--text); border-color: var(--line); }
+    .btn--ghost:hover { border-color: var(--accent); color: var(--accent-text); }
+    .btn--gold { background: var(--oro-500); color: var(--azul-900); }
+    .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .chip {
+      font: 500 .8rem/1 var(--font-body); padding: .55rem .95rem; border-radius: 999px;
+      border: 1px solid var(--line); background: transparent; color: var(--text-muted); cursor: pointer;
+    }
+    .chip[aria-pressed="true"], .chip:hover { border-color: var(--accent); color: var(--text); }
+
+    /* Tarjeta de artista de muestra (placeholder) */
+    .artist-card {
+      border-radius: var(--radius-m); overflow: hidden; background: var(--bg-card); border: 1px solid var(--line);
+      box-shadow: var(--shadow-soft); max-width: 320px; margin-inline: auto;
+    }
+    .artist-card__media {
+      position: relative; aspect-ratio: 4 / 5;
+      display: grid; place-items: center; text-align: center;
+      background:
+        repeating-linear-gradient(135deg, rgba(212, 162, 76, .14) 0 10px, transparent 10px 20px),
+        linear-gradient(160deg, var(--azul-600), var(--azul-800));
+      color: var(--crema-100);
+    }
+    .artist-card__media span { font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; padding: .4rem .7rem; border: 1px dashed rgba(250, 244, 232, .55); border-radius: 999px; }
+    .artist-card__watermark { position: absolute; bottom: .6rem; right: .7rem; font-size: .6rem; letter-spacing: .14em; text-transform: uppercase; background: rgba(7, 15, 34, .7); color: var(--crema-100); padding: .25rem .5rem; border-radius: 4px; }
+    .artist-card__body { padding: 1.1rem 1.2rem 1.3rem; }
+    .artist-card__body h4 { font-size: 1.45rem; margin-bottom: .25rem; }
+    .artist-card__meta { display: flex; flex-wrap: wrap; gap: .35rem .7rem; font-size: .76rem; color: var(--text-muted); margin-bottom: .85rem; }
+    .artist-card__meta span::before { content: "·"; margin-right: .5rem; color: var(--accent); }
+    .artist-card__meta span:first-child::before { content: none; }
+
+    /* ---------- 05 WIREFRAME ---------- */
+    .wire-legend { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.4rem; font-size: .8rem; color: var(--text-muted); }
+    .wire-legend span { display: inline-flex; align-items: center; gap: .45rem; }
+    .wire-legend i { width: 18px; height: 12px; border: 1px solid var(--wire); border-radius: 3px; display: inline-block; }
+    .wire-legend .l-accent { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 22%, transparent); }
+    .wire-legend .l-photo { border-color: var(--wire); background: repeating-linear-gradient(135deg, var(--wire) 0 3px, transparent 3px 7px); }
+
+    .wire-browser {
+      border: 1px solid var(--line); border-radius: var(--radius-l); overflow: hidden;
+      background: var(--bg-elev); box-shadow: var(--shadow-soft);
+    }
+    .wire-browser__bar { display: flex; align-items: center; gap: .4rem; padding: .7rem .9rem; border-bottom: 1px solid var(--line); background: var(--bg-card); }
+    .wire-browser__bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); display: inline-block; }
+    .wire-browser__url { margin-left: .6rem; font: .72rem ui-monospace, Menlo, monospace; color: var(--text-muted); }
+    .wire-canvas { padding: clamp(1rem, 3vw, 2rem); display: grid; gap: .7rem; }
+
+    .w-block {
+      position: relative; border: 1px dashed var(--wire); border-radius: var(--radius-s);
+      padding: .9rem 1rem; display: grid; gap: .55rem; align-content: start; min-height: 54px;
+      background: color-mix(in srgb, var(--bg-card) 55%, transparent);
+    }
+    .w-block__tag {
+      position: absolute; top: -.58rem; left: .7rem;
+      font: 600 .6rem/1 var(--font-body); letter-spacing: .12em; text-transform: uppercase;
+      background: var(--bg-elev); padding: .18rem .45rem; border-radius: 4px; color: var(--text-muted);
+    }
+    .w-line { height: 8px; border-radius: 4px; background: var(--wire); opacity: .55; }
+    .w-line--title { height: 22px; width: 55%; opacity: .8; }
+    .w-line--sub { width: 38%; opacity: .4; }
+    .w-line--short { width: 28%; }
+    .w-line--mid { width: 68%; }
+    .w-row { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
+    .w-col { flex: 1 1 0; min-width: 100px; display: grid; gap: .5rem; align-content: start; }
+    .w-box { border: 1px dashed var(--wire); border-radius: var(--radius-s); padding: .7rem; display: grid; gap: .45rem; }
+    .w-photo {
+      border: 1px dashed var(--wire); border-radius: var(--radius-s);
+      min-height: 120px; display: grid; place-items: center;
+      background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--wire) 30%, transparent) 0 8px, transparent 8px 16px);
+      font: .62rem var(--font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--text-muted);
+    }
+    .w-photo--hero { min-height: 230px; }
+    .w-accent { border-style: solid; border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
+    .w-pill { height: 26px; width: 110px; border-radius: 999px; border: 1px solid var(--wire); display: inline-block; }
+    .w-pill--accent { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 30%, transparent); }
+    .w-pill--ghost { border-color: var(--wire); }
+    .w-card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: .6rem; }
+    .w-card { border: 1px dashed var(--wire); border-radius: var(--radius-s); overflow: hidden; }
+    .w-card__img { aspect-ratio: 4 / 5; background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--wire) 30%, transparent) 0 8px, transparent 8px 16px); border-bottom: 1px dashed var(--wire); }
+    .w-card__body { padding: .55rem; display: grid; gap: .4rem; }
+    .w-list { display: grid; gap: .45rem; }
+    .w-list__item { display: grid; grid-template-columns: 58px 1fr auto; gap: .6rem; align-items: center; border: 1px dashed var(--wire); border-radius: var(--radius-s); padding: .5rem .6rem; }
+    .w-date { border: 1px dashed var(--wire); border-radius: 4px; height: 34px; display: grid; place-items: center; font: 600 .58rem var(--font-body); letter-spacing: .08em; color: var(--text-muted); }
+    .w-note { font-size: .82rem; color: var(--text-muted); }
+    .wire-foot { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr; gap: .7rem; }
+    @media (max-width: 760px) {
+      .wire-foot { grid-template-columns: 1fr 1fr; }
+      .w-list__item { grid-template-columns: 48px 1fr; }
+      .w-list__item .w-pill { display: none; }
+      .specimen { grid-template-columns: 1fr; gap: .2rem; }
+    }
+
+    /* Pasos "cómo funciona" */
+    .w-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .6rem; }
+    .w-step { border: 1px dashed var(--wire); border-radius: var(--radius-s); padding: .7rem; display: grid; gap: .45rem; }
+    .w-step strong { font-family: var(--font-display); font-size: 1.6rem; color: var(--accent); line-height: 1; }
+
+    /* ---------- Cierre / aprobación ---------- */
+    .decisions { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1.6rem; }
+    .decision { border-left: 2px solid var(--gold); padding: .2rem 0 .2rem 1rem; }
+    .decision strong { display: block; font-family: var(--font-display); font-size: 1.2rem; }
+    .decision p { margin: .15rem 0 0; font-size: .88rem; color: var(--text-muted); }
+
+    footer.prop-foot { padding: 2.5rem 0 3.5rem; font-size: .82rem; color: var(--text-muted); }
+    .skip-link { position: absolute; left: -9999px; }
+    .skip-link:focus { left: 1rem; top: 1rem; background: var(--oro-500); color: var(--azul-900); padding: .6rem 1rem; border-radius: 6px; z-index: 50; }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- ===== Barra superior: contexto de la propuesta y cambio de tema ===== -->
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <div class="topbar__label"><strong>sonan2music</strong> · Dirección visual · Fase 1</div>
+      <button class="btn-theme" id="themeToggle" type="button" aria-pressed="true">
+        <span aria-hidden="true" id="themeIcon">☾</span>
+        <span id="themeLabel">Tema oscuro</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ===== Portada de la propuesta ===== -->
+    <section class="section" style="padding-top: clamp(3rem, 7vw, 5rem);">
+      <div class="wrap">
+        <p class="eyebrow">Propuesta para aprobación del cliente</p>
+        <h1 style="max-width: 15ch;">La noche habanera<br>hecha marca</h1>
+        <p class="muted" style="margin-top: 1.2rem; font-size: 1.08rem;">
+          Dirección visual de referencia para <strong>sonan2music</strong>: logotipo tipográfico,
+          paleta «Noche habanera», tipografías Cormorant Garamond + Work Sans y wireframe
+          de la página de Inicio. Todo es muestra: no hay datos reales ni funcionalidad.
+        </p>
+        <div class="decisions">
+          <div class="decision">
+            <strong>Qué es</strong>
+            <p>Una demo visual estática para validar estética, estructura y navegación.</p>
+          </div>
+          <div class="decision">
+            <strong>Qué no es</strong>
+            <p>No incluye panel administrativo, login ni base de datos en esta fase.</p>
+          </div>
+          <div class="decision">
+            <strong>Qué verás aquí</strong>
+            <p>Logo, paleta, tipografías, componentes base y wireframe de Inicio.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 01 LOGOTIPO ===== -->
+    <section class="section" id="logo">
+      <div class="wrap">
+        <div class="section__head">
+          <span class="section__num">01</span>
+          <h2 class="section__title">Logotipo</h2>
+          <p class="section__desc">
+            Logotipo tipográfico: <strong>sonan</strong> en Cormorant Garamond,
+            el <strong>2</strong> en coral itálica que lee «sonando», y <strong>MUSIC</strong>
+            en versalitas espaciadas color oro. El nombre se conserva exacto: <em>sonan2music</em>.
+          </p>
+        </div>
+
+        <div class="logo-stage">
+          <div class="logo" role="img" aria-label="Logotipo sonan2music">
+            <span class="logo__word">
+              <span class="logo__sonan">sonan</span><span class="logo__two">2</span><span class="logo__music">music</span>
+            </span>
+            <span class="logo__rule"></span>
+            <span class="logo__tag">Son cubano · La Habana</span>
+          </div>
+        </div>
+
+        <div class="logo-variants">
+          <div class="logo-card logo-card--dark logo-mini" aria-hidden="true">
+            <span class="logo__word"><span class="logo__sonan">sonan</span><span class="logo__two">2</span><span class="logo__music">music</span></span>
+            <small>Principal · azul noche</small>
+          </div>
+          <div class="logo-card logo-card--light logo-mini" aria-hidden="true">
+            <span class="logo__word"><span class="logo__sonan">sonan</span><span class="logo__two">2</span><span class="logo__music">music</span></span>
+            <small>Sobre crema</small>
+          </div>
+          <div class="logo-card logo-card--coral logo-mini" aria-hidden="true">
+            <span class="logo__word"><span class="logo__sonan">sonan</span><span class="logo__two">2</span><span class="logo__music">music</span></span>
+            <small>Inverso coral</small>
+          </div>
+          <div class="logo-card logo-card--ink logo-mini logo-card--mono" aria-hidden="true">
+            <span class="logo__word"><span class="logo__sonan">sonan</span><span class="logo__two">2</span><span class="logo__music">music</span></span>
+            <small>Monocromo · un color</small>
+          </div>
+        </div>
+
+        <div class="notes">
+          <div class="note">
+            <strong>Concepto</strong>
+            <p>«Son» + «an2» (sonando) + «music». El 2 en coral es el acento de la marca: el pulso del son.</p>
+          </div>
+          <div class="note">
+            <strong>Área de respeto</strong>
+            <p>Deja libre alrededor del logotipo el ancho de la letra «n». No lo deformes ni lo gires.</p>
+          </div>
+          <div class="note">
+            <strong>Tamaño mínimo</strong>
+            <p>160 px de ancho en pantalla. Por debajo, usar solo «sonan2» sin «MUSIC».</p>
+          </div>
+          <div class="note">
+            <strong>Favicon / app</strong>
+            <p>La «s» con el «2» coral como monograma cuadrado para pestaña y móvil.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 02 PALETA ===== -->
+    <section class="section" id="paleta">
+      <div class="wrap">
+        <div class="section__head">
+          <span class="section__num">02</span>
+          <h2 class="section__title">Paleta «Noche habanera»</h2>
+          <p class="section__desc">Azul profundo de la noche en La Habana, coral cálido de faroles y vestuario, oro de bronces y cuerdas, crema de papel y muro viejo.</p>
+        </div>
+
+        <div class="palette-groups">
+          <div>
+            <p class="palette-group__title">Primaria · Azul noche</p>
+            <div class="palette">
+              <div class="swatch"><div class="swatch__color" style="background:#070F22"></div><div class="swatch__meta"><span class="swatch__name">Noche profunda</span><span class="swatch__hex">#070F22</span><span class="swatch__role">Fondo principal (oscuro)</span></div></div>
+              <div class="swatch"><div class="swatch__color" style="background:#0C1A36"></div><div class="swatch__meta"><span class="swatch__name">Azul noche</span><span class="swatch__hex">#0C1A36</span><span class="swatch__role">Superficie elevada</span></div></div>
+              <div class="swatch"><div class="swatch__color" style="background:#12264B"></div><div class="swatch__meta"><span class="swatch__name">Azul puerto</span><span class="swatch__hex">#12264B</span><span class="swatch__role">Tarjetas y bloques</span></div></div>
+              <div class="swatch"><div class="swatch__color" style="background:#1C3563"></div><div class="swatch__meta"><span class="swatch__name">Azul bahía</span><span class="swatch__hex">#1C3563</span><span class="swatch__role">Degradados y hover</span></div></div>
+              <div class="swatch"><div class="swatch__color" style="background:#2A4A82"></div><div class="swatch__meta"><span class="swatch__name">Azul malecón</span><span class="swatch__hex">#2A4A82</span><span class="swatch__role">Gráficos y focos de luz</span></div></div>
+            </div>
+          </div>
+
+          <div>
+            <p class="palette-group__title">Secundaria y acento · Coral, oro y crema</p>
+            <div class="palette">
+              <div class="swatch"><div class="swatch__color" style="background:#B8401F"></div><div class="swatch__meta"><span class="swatch__name">Coral brasa</span><span class="swatch__hex">#B8401F</span><span class="swatch__role">Texto de acento en tema claro</span></div></div>
+              <div class="swatch"><div class="swatch__color" style="background:#E8663F"></div><div class="swatch__meta"><span class="swatch__name">Coral farol</span><span class="swatch__hex">#E8663F</span><span class="swatch__role">Acento principal y botones</span></div></div>
+              <div class="swatch"><div class="swatch__color" style="background:#8A5E1E"></div><div class="swatch__meta"><span class="swatch__name">Oro viejo</span><span class="swatch__hex">#8A5E1E</span><span class="swatch__role">Detalles en tema claro</span></div></div>
+              <div class="swatch"><div class="swatch__color" style="background:#D4A24C"></div><div class="swatch__meta"><span class="swatch__name">Oro bronce</span><span class="swatch__hex">#D4A24C</span><span class="swatch__role">Acento secundario y filetes</span></div></div>
+              <div class="swatch"><div class="swatch__color" style="background:#FAF4E8; border-bottom:1px solid rgba(23,35,58,.15)"></div><div class="swatch__meta"><span class="swatch__name">Crema papel</span><span class="swatch__hex">#FAF4E8</span><span class="swatch__role">Fondo claro y texto sobre azul</span></div></div>
+              <div class="swatch"><div class="swatch__color" style="background:#F1E5D0"></div><div class="swatch__meta"><span class="swatch__name">Crema muro</span><span class="swatch__hex">#F1E5D0</span><span class="swatch__role">Superficie secundaria clara</span></div></div>
+              <div class="swatch"><div class="swatch__color" style="background:#17233A"></div><div class="swatch__meta"><span class="swatch__name">Tinta</span><span class="swatch__hex">#17233A</span><span class="swatch__role">Texto principal (claro)</span></div></div>
+            </div>
+          </div>
+        </div>
+
+        <p class="palette-group__title" style="margin-top: 2rem;">Combinaciones aprobadas (contraste WCAG AA)</p>
+        <div class="contrast">
+          <div class="contrast__item" style="background:#0C1A36; color:#FAF4E8;"><b>Crema sobre azul noche</b><span>#FAF4E8 / #0C1A36 · 15.8:1 · AAA</span></div>
+          <div class="contrast__item" style="background:#0C1A36; color:#D4A24C;"><b>Oro sobre azul noche</b><span>#D4A24C / #0C1A36 · 7.4:1 · AAA</span></div>
+          <div class="contrast__item" style="background:#0C1A36; color:#E8663F;"><b>Coral sobre azul noche</b><span>#E8663F / #0C1A36 · 5.3:1 · AA</span></div>
+          <div class="contrast__item" style="background:#FAF4E8; color:#17233A;"><b>Tinta sobre crema</b><span>#17233A / #FAF4E8 · 14.3:1 · AAA</span></div>
+          <div class="contrast__item" style="background:#FAF4E8; color:#B8401F;"><b>Coral brasa sobre crema</b><span>#B8401F / #FAF4E8 · 5.0:1 · AA</span></div>
+          <div class="contrast__item" style="background:#E8663F; color:#1B0D08;"><b>Botón primario</b><span>#1B0D08 / #E8663F · 6.2:1 · AA</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 03 TIPOGRAFÍA ===== -->
+    <section class="section" id="tipografia">
+      <div class="wrap">
+        <div class="section__head">
+          <span class="section__num">03</span>
+          <h2 class="section__title">Tipografías</h2>
+          <p class="section__desc">Cormorant Garamond aporta elegancia editorial y calidez cultural en títulos. Work Sans mantiene el cuerpo limpio y legible en móvil. Ambas se cargan por HTTPS desde Google Fonts.</p>
+        </div>
+
+        <div class="type-grid">
+          <div class="type-card">
+            <p class="type-card__label">Títulos · Cormorant Garamond</p>
+            <p class="type-card__huge">Son Cubano</p>
+            <p class="type-card__alphabet">ABCDEFGHIJKLMNÑOPQRSTUVWXYZ<br>abcdefghijklmnñopqrstuvwxyz 0123456789</p>
+            <p class="muted" style="font-size:.86rem; margin-top:.8rem;">Pesos 400, 500, 600 y 700. Itálica solo para acentos y el «2» del logo.</p>
+          </div>
+          <div class="type-card">
+            <p class="type-card__label">Cuerpo · Work Sans</p>
+            <p class="type-card__huge" style="font-family:var(--font-body); font-weight:500; font-size:clamp(2rem,4vw,3rem);">Texto claro</p>
+            <p class="type-card__alphabet">ABCDEFGHIJKLMNÑOPQRSTUVWXYZ<br>abcdefghijklmnñopqrstuvwxyz 0123456789</p>
+            <p class="muted" style="font-size:.86rem; margin-top:.8rem;">Pesos 300, 400, 500 y 600. Interlineado 1.65 en cuerpo, 1.1 en títulos.</p>
+          </div>
+        </div>
+
+        <div class="type-specimens" style="margin-top: 1.6rem;">
+          <div class="specimen"><span class="specimen__tag">H1 · 56–80 px</span><div class="specimen__sample s-h1">El son que suena en tu evento</div></div>
+          <div class="specimen"><span class="specimen__tag">H2 · 40–52 px</span><div class="specimen__sample s-h2">Artistas destacados</div></div>
+          <div class="specimen"><span class="specimen__tag">H3 · 28–32 px</span><div class="specimen__sample s-h3">Artista 1 — Son de Cuba</div></div>
+          <div class="specimen"><span class="specimen__tag">Eyebrow</span><div class="specimen__sample s-eyebrow">Música tradicional cubana · La Habana</div></div>
+          <div class="specimen"><span class="specimen__tag">Cuerpo · 17 px</span><div class="specimen__sample s-body">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Texto de ejemplo para valorar la legibilidad del cuerpo en pantallas pequeñas y grandes.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 04 COMPONENTES ===== -->
+    <section class="section" id="componentes">
+      <div class="wrap">
+        <div class="section__head">
+          <span class="section__num">04</span>
+          <h2 class="section__title">Componentes base</h2>
+          <p class="section__desc">Piezas reutilizables que se repetirán en todas las páginas de la plantilla.</p>
+        </div>
+
+        <div class="comp-grid">
+          <div class="comp-card">
+            <p class="comp-card__title">Botones</p>
+            <div class="btn-row">
+              <a class="btn btn--primary" href="#componentes">Contratar</a>
+              <a class="btn btn--ghost" href="#componentes">Ver artistas</a>
+              <a class="btn btn--gold" href="#componentes">Descargar dossier</a>
+            </div>
+          </div>
+          <div class="comp-card">
+            <p class="comp-card__title">Filtros de género y región</p>
+            <div class="chips" role="group" aria-label="Ejemplo de filtros">
+              <button class="chip" type="button" aria-pressed="true">Todos</button>
+              <button class="chip" type="button" aria-pressed="false">Son</button>
+              <button class="chip" type="button" aria-pressed="false">Bolero</button>
+              <button class="chip" type="button" aria-pressed="false">Rumba</button>
+              <button class="chip" type="button" aria-pressed="false">Oriente</button>
+              <button class="chip" type="button" aria-pressed="false">Occidente</button>
+            </div>
+          </div>
+          <div class="comp-card">
+            <p class="comp-card__title">Tarjeta de artista (placeholder)</p>
+            <article class="artist-card">
+              <div class="artist-card__media">
+                <span>Imagen de referencia</span>
+                <i class="artist-card__watermark">Placeholder</i>
+              </div>
+              <div class="artist-card__body">
+                <h4>Artista 1 — Son de Cuba</h4>
+                <div class="artist-card__meta"><span>Son cubano</span><span>La Habana</span></div>
+                <p class="muted" style="font-size:.86rem; margin-bottom:.9rem;">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                <a class="btn btn--ghost" style="padding:.7rem 1.1rem; font-size:.74rem;" href="#componentes">Ver perfil</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 05 WIREFRAME INICIO ===== -->
+    <section class="section" id="wireframe">
+      <div class="wrap">
+        <div class="section__head">
+          <span class="section__num">05</span>
+          <h2 class="section__title">Wireframe · Inicio</h2>
+          <p class="section__desc">Estructura del orden de bloques. Mobile-first: en móvil todas las filas se apilan en una columna. Los bloques con borde coral son llamadas a la acción.</p>
+        </div>
+
+        <div class="wire-legend">
+          <span><i class="l-photo"></i> Fotografía / imagen de referencia</span>
+          <span><i></i> Bloque de contenido</span>
+          <span><i class="l-accent"></i> Llamada a la acción</span>
+        </div>
+
+        <div class="wire-browser" role="img" aria-label="Wireframe de la página de inicio de sonan2music">
+          <div class="wire-browser__bar">
+            <i></i><i></i><i></i>
+            <span class="wire-browser__url">sonan2music.cu / inicio</span>
+          </div>
+          <div class="wire-canvas">
+
+            <!-- 1. Cabecera -->
+            <div class="w-block" style="grid-template-columns: 1fr auto; align-items:center; padding: .7rem 1rem;">
+              <span class="w-block__tag">1 · Cabecera fija</span>
+              <div class="w-line" style="width:84px; height:14px; opacity:.85;"></div>
+              <div class="w-row" style="justify-content:flex-end;">
+                <span class="w-line" style="width:34px;"></span>
+                <span class="w-line" style="width:42px;"></span>
+                <span class="w-line" style="width:38px;"></span>
+                <span class="w-line" style="width:46px;"></span>
+                <span class="w-pill w-pill--accent" style="width:74px;"></span>
+              </div>
+            </div>
+
+            <!-- 2. Hero -->
+            <div class="w-block" style="padding:0; overflow:hidden;">
+              <span class="w-block__tag">2 · Portada (hero)</span>
+              <div class="w-photo w-photo--hero" style="border:0; border-radius:0;">Foto de referencia · músicos en escena</div>
+              <div style="padding: 1rem; display:grid; gap:.7rem; max-width: 640px;">
+                <div class="w-line w-line--short" style="opacity:.7;"></div>
+                <div class="w-line w-line--title" style="width:80%;"></div>
+                <div class="w-line w-line--title" style="width:55%;"></div>
+                <div class="w-line w-line--mid"></div>
+                <div class="w-row" style="margin-top:.3rem;">
+                  <span class="w-pill w-pill--accent" style="width:130px;"></span>
+                  <span class="w-pill w-pill--ghost" style="width:120px;"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. Artistas destacados -->
+            <div class="w-block">
+              <span class="w-block__tag">3 · Artistas destacados</span>
+              <div class="w-row" style="justify-content:space-between;">
+                <div class="w-line" style="width:190px; height:16px; opacity:.8;"></div>
+                <div class="w-line w-line--short" style="width:70px;"></div>
+              </div>
+              <div class="w-card-grid">
+                <div class="w-card"><div class="w-card__img"></div><div class="w-card__body"><div class="w-line" style="width:75%;"></div><div class="w-line" style="width:50%; opacity:.4;"></div></div></div>
+                <div class="w-card"><div class="w-card__img"></div><div class="w-card__body"><div class="w-line" style="width:75%;"></div><div class="w-line" style="width:50%; opacity:.4;"></div></div></div>
+                <div class="w-card"><div class="w-card__img"></div><div class="w-card__body"><div class="w-line" style="width:75%;"></div><div class="w-line" style="width:50%; opacity:.4;"></div></div></div>
+                <div class="w-card"><div class="w-card__img"></div><div class="w-card__body"><div class="w-line" style="width:75%;"></div><div class="w-line" style="width:50%; opacity:.4;"></div></div></div>
+              </div>
+            </div>
+
+            <!-- 4. Próximas presentaciones -->
+            <div class="w-block">
+              <span class="w-block__tag">4 · Próximas presentaciones</span>
+              <div class="w-row" style="justify-content:space-between;">
+                <div class="w-line" style="width:160px; height:16px; opacity:.8;"></div>
+                <div class="w-line w-line--short" style="width:60px;"></div>
+              </div>
+              <div class="w-list">
+                <div class="w-list__item"><div class="w-date">DÍA</div><div><div class="w-line" style="width:60%;"></div><div class="w-line" style="width:38%; opacity:.4; margin-top:.35rem;"></div></div><span class="w-pill"></span></div>
+                <div class="w-list__item"><div class="w-date">DÍA</div><div><div class="w-line" style="width:52%;"></div><div class="w-line" style="width:34%; opacity:.4; margin-top:.35rem;"></div></div><span class="w-pill"></span></div>
+                <div class="w-list__item"><div class="w-date">DÍA</div><div><div class="w-line" style="width:64%;"></div><div class="w-line" style="width:40%; opacity:.4; margin-top:.35rem;"></div></div><span class="w-pill"></span></div>
+              </div>
+            </div>
+
+            <!-- 5. Banda CTA -->
+            <div class="w-block w-accent" style="grid-template-columns: 1fr auto; align-items:center;">
+              <span class="w-block__tag">5 · Banda de conversión</span>
+              <div><div class="w-line" style="width:210px; height:16px; opacity:.85;"></div><div class="w-line w-line--mid" style="opacity:.5; margin-top:.45rem;"></div></div>
+              <span class="w-pill w-pill--accent" style="width:120px; height:32px;"></span>
+            </div>
+
+            <!-- 6. Cómo funciona -->
+            <div class="w-block">
+              <span class="w-block__tag">6 · Cómo funciona · 3 pasos</span>
+              <div class="w-steps">
+                <div class="w-step"><strong>01</strong><div class="w-line" style="width:80%;"></div><div class="w-line" style="width:55%; opacity:.4;"></div></div>
+                <div class="w-step"><strong>02</strong><div class="w-line" style="width:80%;"></div><div class="w-line" style="width:55%; opacity:.4;"></div></div>
+                <div class="w-step"><strong>03</strong><div class="w-line" style="width:80%;"></div><div class="w-line" style="width:55%; opacity:.4;"></div></div>
+              </div>
+            </div>
+
+            <!-- 7. Testimonio -->
+            <div class="w-block" style="grid-template-columns: 1.4fr 1fr; align-items:center; gap:1rem;">
+              <span class="w-block__tag">7 · Testimonio (ejemplo)</span>
+              <div style="display:grid; gap:.5rem;">
+                <div class="w-line w-line--short" style="opacity:.7;"></div>
+                <div class="w-line" style="width:92%;"></div>
+                <div class="w-line" style="width:76%;"></div>
+                <div class="w-line w-line--short" style="width:120px; opacity:.5;"></div>
+              </div>
+              <div class="w-photo" style="min-height:90px;">Foto de referencia</div>
+            </div>
+
+            <!-- 8. Pie -->
+            <div class="wire-foot">
+              <div class="w-block"><span class="w-block__tag">8 · Pie</span><div class="w-line" style="width:80px; height:14px;"></div><div class="w-line w-line--mid" style="opacity:.4;"></div></div>
+              <div class="w-block"><div class="w-line w-line--short"></div><div class="w-line" style="width:70%; opacity:.4;"></div><div class="w-line" style="width:60%; opacity:.4;"></div></div>
+              <div class="w-block"><div class="w-line w-line--short"></div><div class="w-line" style="width:70%; opacity:.4;"></div><div class="w-line" style="width:60%; opacity:.4;"></div></div>
+              <div class="w-block"><div class="w-line w-line--short"></div><div class="w-line" style="width:70%; opacity:.4;"></div><div class="w-line" style="width:60%; opacity:.4;"></div></div>
+            </div>
+
+          </div>
+        </div>
+
+        <p class="w-note" style="margin-top: 1rem;">
+          En todas las páginas: botón flotante de WhatsApp (esquina inferior derecha),
+          cambio de idioma ES / EN en la cabecera y botón de tema claro / oscuro.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== Decisiones de diseño ===== -->
+    <section class="section" id="decisiones">
+      <div class="wrap">
+        <p class="eyebrow">Para tu aprobación</p>
+        <h2>Decisiones de diseño</h2>
+        <div class="decisions">
+          <div class="decision"><strong>«Noche habanera»</strong><p>Azul profundo como base y coral + oro como luz. Da elegancia nocturna sin caer en el cliché playero ni en la paleta de bandera.</p></div>
+          <div class="decision"><strong>Foto como protagonista</strong><p>Bloques de imagen grandes, texto sobre velo oscuro y mucho aire. Las fotos serán de banco gratuito con etiqueta «Imagen de referencia».</p></div>
+          <div class="decision"><strong>Serif + sans</strong><p>Cormorant Garamond en títulos para un tono cultural y editorial; Work Sans para lectura cómoda en móvil.</p></div>
+          <div class="decision"><strong>Accesible por defecto</strong><p>Contraste AA verificado, foco visible, navegación por teclado, HTML semántico y respeto a «reducir movimiento».</p></div>
+          <div class="decision"><strong>Lista para CMS</strong><p>HTML5 + CSS3 + JavaScript sin dependencias. Cada bloque lleva comentario de sección para migrar luego a WordPress, Strapi o similar.</p></div>
+          <div class="decision"><strong>Tema doble</strong><p>Oscuro por defecto y claro con un clic. La preferencia del usuario se recuerda en el navegador.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="prop-foot">
+    <div class="wrap">
+      sonan2music · Documento de dirección visual · Fase 1 (prototipo estático) · Textos, artistas, fechas e imágenes son placeholders.
+    </div>
+  </footer>
+
+  <!-- Interruptor de tema: demuestra el soporte claro/oscuro desde ya -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('themeToggle');
+      var icon = document.getElementById('themeIcon');
+      var label = document.getElementById('themeLabel');
+
+      function apply(theme) {
+        root.setAttribute('data-theme', theme);
+        var dark = theme === 'dark';
+        btn.setAttribute('aria-pressed', String(dark));
+        icon.textContent = dark ? '☾' : '☀';
+        label.textContent = dark ? 'Tema oscuro' : 'Tema claro';
+      }
+
+      btn.addEventListener('click', function () {
+        apply(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      });
+      apply('dark');
+    })();
+  </script>
+</body>
+</html>
