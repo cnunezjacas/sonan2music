@@ -55,7 +55,7 @@ docs/decisiones-de-diseno.md
 
 - Nombres de artistas: «Artista 1 — Son de Cuba», «Artista 2 — Bolero de la Habana», etc.
 - Fechas y eventos: «15 feb», «Presentación de ejemplo 1 — Festival [placeholder]», etc.
-- Contacto: `contacto@sonan2music.cu`, `+53 5 000 0000`, «Calle Ejemplo 00, La Habana».
+- Contacto: `contacto@sonan2music.cu`, `+53 58390254`, «Calle Ejemplo 00, La Habana».
 - Testimonio: «Nombre Apellido · Organizador de eventos (ejemplo)».
 - Fotos: imágenes gratuitas de Unsplash, marcadas con la etiqueta «Imagen de referencia».
 - El PDF de dossier: maqueta con texto de demostración.
