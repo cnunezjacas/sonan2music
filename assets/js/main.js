@@ -105,6 +105,11 @@
     var setNav = function (open) {
       document.body.classList.toggle('nav-open', open);
       navToggle.setAttribute('aria-expanded', String(open));
+      // La etiqueta del botón cambia según el estado del menú y el idioma.
+      var isEn = currentLang() === 'en';
+      navToggle.setAttribute('aria-label', isEn
+        ? (open ? 'Close menu' : 'Open menu')
+        : (open ? 'Cerrar menú' : 'Abrir menú'));
     };
     navToggle.addEventListener('click', function () {
       setNav(!document.body.classList.contains('nav-open'));
@@ -118,6 +123,14 @@
         navToggle.focus();
       }
     });
+    // Si la ventana pasa a tamaño de escritorio con el menú abierto, se cierra
+    // para no dejar la página sin scroll.
+    var desktopQuery = window.matchMedia('(min-width: 1001px)');
+    var onBreakpoint = function (e) { if (e.matches) setNav(false); };
+    if (desktopQuery.addEventListener) desktopQuery.addEventListener('change', onBreakpoint);
+    else if (desktopQuery.addListener) desktopQuery.addListener(onBreakpoint);
+    // Al cambiar de idioma se refresca la etiqueta del botón.
+    langHooks.push(function () { setNav(document.body.classList.contains('nav-open')); });
   }
 
   /* ------------------------------------------------------------------

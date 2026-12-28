@@ -119,7 +119,8 @@ body {
   overflow-x: hidden;
   transition: background .25s ease, color .25s ease;
 }
-body.nav-open { overflow: hidden; }
+/* El bloqueo de scroll del menú móvil vive dentro de la media query (sección 14),
+   para que no afecte a pantallas de escritorio. */
 
 img, svg, video { display: block; max-width: 100%; }
 img { height: auto; }
@@ -832,19 +833,40 @@ button.calendar__cell[aria-pressed="true"] .dot { background: var(--on-accent); 
   .main-nav { display: none; }
   .header-cta { display: none; }
   .nav-toggle {
-    display: inline-grid; place-items: center;
+    display: inline-grid; place-items: center; position: relative;
     width: 42px; height: 42px; border-radius: 50%;
     background: transparent; border: 1px solid var(--line); color: var(--text); cursor: pointer;
   }
   .nav-toggle svg { width: 20px; height: 20px; }
+
+  /* Menú abierto: bloqueo de scroll, botón en estado activo y cierre en X */
+  body.nav-open { overflow: hidden; }
+  .nav-toggle[aria-expanded="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  body.nav-open .nav-toggle svg { display: none; }
+  body.nav-open .nav-toggle::before,
+  body.nav-open .nav-toggle::after {
+    content: ""; position: absolute; left: 50%; top: 50%;
+    width: 18px; height: 2px; border-radius: 2px; background: currentColor;
+  }
+  body.nav-open .nav-toggle::before { transform: translate(-50%, -50%) rotate(45deg); }
+  body.nav-open .nav-toggle::after { transform: translate(-50%, -50%) rotate(-45deg); }
+
+  /* IMPORTANTE: la cabecera usa backdrop-filter. Ese filtro convierte la cabecera
+     en el bloque contenedor de los hijos con position: fixed, y el panel del menú
+     quedaba reducido a una línea. Al abrir el menú quitamos el filtro para que el
+     panel use la ventana como referencia y ocupe toda la pantalla. */
+  body.nav-open .site-header {
+    -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--bg);
+  }
   body.nav-open .main-nav {
-    display: block; position: fixed; inset: var(--header-h) 0 0 0;
+    display: block; position: fixed; top: var(--header-h); right: 0; bottom: 0; left: 0;
     background: var(--bg); z-index: 40; padding: 1.4rem var(--gutter) 2rem;
-    overflow-y: auto;
+    overflow-y: auto; overscroll-behavior: contain;
   }
   body.nav-open .main-nav ul { flex-direction: column; align-items: stretch; gap: 0; }
   body.nav-open .main-nav li { border-bottom: 1px solid var(--line); }
-  body.nav-open .main-nav a { display: block; padding: 1rem 0; font-size: 1.05rem; font-family: var(--font-display); text-transform: none; letter-spacing: 0; font-weight: 600; }
+  body.nav-open .main-nav a { display: block; padding: 1rem 0; font-size: 1.4rem; font-family: var(--font-display); text-transform: none; letter-spacing: 0; font-weight: 600; }
+  body.nav-open .main-nav a[aria-current="page"] { padding-left: 1rem; border-left: 2px solid var(--accent); }
   body.nav-open .main-nav a::after { display: none; }
   body.nav-open .main-nav .nav-mobile-cta { display: block; margin-top: 1.4rem; border-bottom: 0; }
   body.nav-open .main-nav .nav-mobile-cta a { background: var(--accent); color: var(--on-accent); text-align: center; border-radius: 999px; font-family: var(--font-body); font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; padding: 1rem; }
